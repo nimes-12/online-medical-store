@@ -1,96 +1,16 @@
-# Online Medical Store
+# React + Vite
 
-A full-stack online medical store built with React + Vite, Express, Firebase Auth, Firestore, and Firebase Storage.
+This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
-## Project Structure
+Currently, two official plugins are available:
 
-```text
-client/  React frontend
-server/  Express backend API
-```
+- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
+- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
 
-## Features
+## React Compiler
 
-- Firebase Email/Password authentication with backend JWT verification
-- Medicine catalog, search, category filtering, and product details
-- Cart, checkout, simulated payment, delivery fee calculation, and order history
-- Prescription upload to Firebase Storage through the backend
-- Admin dashboard for adding, updating, deleting, and monitoring low-stock medicines
-- Toast notifications and responsive UI
+The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
 
-## Firebase Setup
+## Expanding the ESLint configuration
 
-Create a Firebase project and enable:
-
-- Authentication: Email/Password
-- Firestore Database
-- Storage
-
-Firestore collections used by the app:
-
-- `users`
-- `medicines`
-- `orders`
-- `prescriptions`
-
-Example medicine document:
-
-```json
-{
-  "name": "Paracetamol",
-  "price": 100,
-  "stock": 50,
-  "category": "Pain Relief",
-  "description": "Pain and fever relief",
-  "requiresPrescription": false,
-  "imageUrl": ""
-}
-```
-
-## Local Setup
-
-Copy the env examples:
-
-```bash
-cp client/.env.example client/.env
-cp server/.env.example server/.env
-```
-
-Install dependencies if needed:
-
-```bash
-cd client
-npm install
-cd ../server
-npm install
-```
-
-Run the backend:
-
-```bash
-cd server
-npm run dev
-```
-
-Run the frontend:
-
-```bash
-cd client
-npm run dev
-```
-
-## Admin Access
-
-Admin-only medicine routes accept either:
-
-- Firebase custom claim: `admin: true`
-- Firestore user profile: `users/{uid}` with `"role": "admin"`
-
-## Team Module Division
-
-1. Authentication & User Management
-2. Medicine Catalog & Search
-3. Prescription Upload
-4. Cart & Order System
-5. Payment & Delivery Simulation
-6. Admin Dashboard & Inventory
+If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
